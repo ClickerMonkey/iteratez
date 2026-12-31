@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declarationDir": "typings"
+  },
+  "exclude": [
+    "node_modules",
+    "src/**/__tests__"
+  ]
+}

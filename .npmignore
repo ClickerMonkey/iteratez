@@ -2,8 +2,7 @@
 *.log
 **/tsconfig.json
 tsconfig.*.json
-tslint.json
-**/webpack.config.js
+rollup.config.*
 
 __tests__
 coverage

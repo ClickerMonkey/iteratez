@@ -559,7 +559,7 @@ export class Iterate<T, K, S>
   public set (setResult: IterateResult<Set<T>>): this
   public set (outOrResult: Set<T> | IterateResult<Set<T>> = new Set(), onResult?: IterateResult<Set<T>>): Set<T> | this
   {
-    const result = isFunction(outOrResult) ? new Set() : outOrResult;
+    const result = isFunction(outOrResult) ? new Set<T>() : outOrResult;
     const setResult = isFunction(outOrResult) ? outOrResult : onResult;
 
     this.each(value => result.add( value ));
@@ -2002,7 +2002,7 @@ export class Iterate<T, K, S>
    */
   public static func<T = any, R = void, A extends any[] = [], K = any, S = any> (execute: IterateFunctionExecute<T, R, A, K, S>): IterateFunction<T, R, A, K, S>
   {
-    return (source, ...args) => 
+    return ((source: any, ...args: A) =>
     {
       const subject = iterate(source) as unknown as Iterate<T, K, S>;
       let result: R;
@@ -2010,7 +2010,7 @@ export class Iterate<T, K, S>
       execute(subject, latestResult => result = latestResult, ...args);
 
       return result;
-    };
+    }) as IterateFunction<T, R, A, K, S>;
   }
 
 }

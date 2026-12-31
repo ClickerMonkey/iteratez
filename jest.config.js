@@ -1,5 +1,6 @@
 module.exports = {
-  testURL: 'http://localhost',
+  preset: 'ts-jest',
+  testEnvironment: 'node',
   roots: [
     '<rootDir>/src',
   ],
@@ -11,9 +12,6 @@ module.exports = {
   ],
   coveragePathIgnorePatterns: [
     '<rootDir>/node_modules/',
-    '<rootDir>/lib/',
-    '<rootDir>/lib-esm/',
-    '<rootDir>/umd/',
     '<rootDir>/src/.*(/__tests__/.*|\\.(test|spec))\\.(ts|tsx|js)$',
   ],
   coverageThreshold: {
@@ -24,6 +22,4 @@ module.exports = {
       statements: 85,
     },
   },
-  preset: 'ts-jest',
-  testMatch: null,
 };
